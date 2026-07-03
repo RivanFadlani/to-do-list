@@ -1,3 +1,5 @@
+import React, { useState } from "react"
+
 interface ItemData {
   id: number
   name: string
@@ -45,19 +47,27 @@ const Header = () => {
 }
 
 const Form = () => {
+  const [name, setName] = useState("")
+
+  // buat rest parameter (array) dengan 10 index
+  // pada map(), kita hanya butuh parameter i (index) saja
+  // agar array dihitung dari 1, maka tiap index akan ditambah 1 (+1)
+  const quantityNum = [...Array(10)].map((_, i) => (<option key={i + 1} value={i + 1}>{i + 1}</option>))
+
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    alert(name)
+  }
+
   return (
     <section className="form">
-      <form>
+      <form onSubmit={handleSubmit}>
         <h3>What are U Shopping For?</h3>
         <div>
           <select>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
+            {quantityNum}
           </select>
-          <input type="text" placeholder="Item Name..." />
+          <input type="text" placeholder="Item Name..." value={name} onChange={(e) => setName(e.target.value)} />
 
           <button>Add</button>
         </div>
@@ -94,7 +104,7 @@ const Item = ({ item }: ItemProps) => {
   return (
     <li key={item.id}>
       <input type="checkbox" />
-      <span style={item.checked ? { textDecoration: 'line-through' } : {}}>{item.quantity}x {item.name}</span>
+      <span style={item.checked ? { textDecoration: 'line-through' } : {}}><strong>{item.quantity}x</strong> {item.name}</span>
       <button>&times;</button>
     </li>
   )
