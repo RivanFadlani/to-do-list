@@ -1,0 +1,257 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 1rem;
+  font-family: "Inter", sans-serif;
+  background: #fffdf5;
+}
+
+.app {
+  width: 70%;
+  height: 100vh;
+  margin: auto;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+h1 {
+  font-family: "Archivo Black", sans-serif;
+  text-align: center;
+  background-color: #ffd23f;
+  color: white;
+  font-size: 4rem;
+  padding: 4rem 0 1rem;
+  border-bottom: 8px solid #d9b338;
+}
+
+/* ── Form section ── */
+
+.form {
+  padding: 0.5rem 0;
+}
+
+.form form {
+  border: 3px solid #000;
+  padding: 1.5rem;
+  background: #fff;
+  box-shadow: 5px 5px 0 0 #000;
+}
+
+.form h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.form > form > div {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.form > form > div:first-of-type {
+  flex: 1;
+}
+
+/* ── Text / number inputs ── */
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input:not([type]) {
+  padding: 0.75rem 1rem;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 3px 3px 0 0 #000;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  width: 100%;
+}
+
+input:focus {
+  outline: 3px solid #74b9ff;
+  outline-offset: 2px;
+  box-shadow: 5px 5px 0 0 #000;
+  transform: translate(-1px, -1px);
+}
+
+/* ── Select ── */
+
+select {
+  padding: 0.75rem 1rem;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 3px 3px 0 0 #000;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: 3px solid #74b9ff;
+  outline-offset: 2px;
+  box-shadow: 5px 5px 0 0 #000;
+  transform: translate(-1px, -1px);
+}
+
+/* ── Checkbox ── */
+
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background 0.1s,
+    box-shadow 0.1s,
+    transform 0.1s;
+}
+
+input[type="checkbox"]:checked {
+  background: #ffd23f;
+  position: relative;
+}
+
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000;
+  line-height: 1;
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid #74b9ff;
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:hover {
+  box-shadow: 2px 2px 0 0 #000;
+  transform: translate(-1px, -1px);
+}
+
+/* ── Button ── */
+
+button {
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #ffd23f;
+  color: #000;
+  font-weight: 700;
+  padding: 12px 24px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 0 #000;
+  transition: all 0.1s ease;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+}
+
+button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 #000;
+}
+
+button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #74b9ff;
+  outline-offset: 3px;
+}
+
+/* ── Delete / small icon buttons ── */
+
+.list li button {
+  padding: 0.25rem 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  box-shadow: 3px 3px 0 0 #000;
+}
+
+.list li button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 #000;
+}
+
+.list li button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ── List items ── */
+
+.list {
+  padding: 0.5rem 0;
+}
+
+.list ul {
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 3px solid #000;
+  background: #fff;
+  box-shadow: 3px 3px 0 0 #000;
+  margin-bottom: 0.75rem;
+}
+
+.list li span {
+  flex: 1; /* dominasi width: span > delete button */
+  font-size: 1.5rem;
+}
+
+/* ── Actions bar ── */
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-top: 3px solid #000;
+  padding-top: 1rem;
+}
+
+.actions select {
+  min-width: 200px;
+}
+
+/* ── Stats / footer ── */
+
+.stats {
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-top: 3px solid #000;
+  margin-top: 0.5rem;
+}
