@@ -9,6 +9,7 @@ interface ItemData {
 
 interface ItemProps {
   item: ItemData
+  onDelete: (id: number) => void
   // tambahkan lagi jika tambah props
 }
 
@@ -32,6 +33,16 @@ const TodoApp = () => {
     setItems([...items, item])
   }
 
+  const handleDelete = (id: number) => {
+    // .filter() akan mengembalikan array baru berisi item yang id-nya TIDAK sama dengan id
+    const deleteItem = items.filter((item) => item.id !== id)
+
+    setItems(deleteItem)
+
+    // * cara lebih ringkas
+    // setItems((items) => items.filter((item) => item.id !== id))
+  }
+
   return (
     <div className="app">
 
@@ -39,7 +50,7 @@ const TodoApp = () => {
 
       <Form onAdd={handleAddItem} />
 
-      <Stuff items={items} />
+      <Stuff items={items} onDelete={handleDelete} />
 
       <Footer />
 
@@ -96,13 +107,13 @@ const Form = ({ onAdd }: { onAdd: (item: ItemData) => void }) => {
   )
 }
 
-const Stuff = ({ items }: { items: ItemData[] }) => {
+const Stuff = ({ items, onDelete }: { items: ItemData[]; onDelete: (id: number) => void }) => {
   return (
     <>
       <section className="list">
         <ul>
           {items.map((item) => (
-            <Item item={item} key={item.id} />
+            <Item item={item} key={item.id} onDelete={onDelete} />
           ))}
         </ul>
       </section>
@@ -120,12 +131,12 @@ const Stuff = ({ items }: { items: ItemData[] }) => {
 }
 
 // berikan props tipe data dari interface 'ItemProps'
-const Item = ({ item }: ItemProps) => {
+const Item = ({ item, onDelete }: ItemProps) => {
   return (
     <li key={item.id}>
       <input type="checkbox" />
       <span style={item.checked ? { textDecoration: 'line-through' } : {}}><strong>{item.quantity}x</strong> {item.name}</span>
-      <button>&times;</button>
+      <button onClick={() => onDelete(item.id)}>&times;</button>
     </li>
   )
 }
