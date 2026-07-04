@@ -63,7 +63,7 @@ const TodoApp = () => {
 
       <Stuff items={items} onDelete={handleDelete} onChecked={handleChecked} onClear={handleClear} />
 
-      <Footer />
+      <Footer items={items} />
 
     </div>)
 }
@@ -172,11 +172,26 @@ const Item = ({ item, onDelete, onChecked }: ItemProps) => {
   )
 }
 
-const Footer = () => {
+const Footer = ({ items }: { items: ItemData[] }) => {
+  if (items.length === 0) {
+    return (
+      <footer>
+        <div className="stats">
+          No items here
+        </div>
+      </footer>
+    )
+  }
+
+  const totalItems = items.length
+  // checked secara default sudah truthy
+  const checkedItems = items.filter((item) => item.checked).length
+  const percetage = Math.round((checkedItems / totalItems) * 100)
+
   return (
     <footer>
       <div className="stats">
-        <span>5 out of 10 items purchased (50%)</span>
+        <span>{checkedItems} out of {totalItems} items purchased ({percetage}%)</span>
       </div>
     </footer>
   )
