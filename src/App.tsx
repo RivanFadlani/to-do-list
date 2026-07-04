@@ -12,7 +12,7 @@ interface ItemProps {
   // tambahkan lagi jika tambah props
 }
 
-const stuffList = new Array
+const stuffList = new Array<ItemData>
 
 const stuff1: ItemData = {
   id: 1,
@@ -24,14 +24,22 @@ const stuff1: ItemData = {
 stuffList.push(stuff1)
 
 const TodoApp = () => {
+  const [items, setItems] = useState(stuffList)
+
+  const handleAddItem = (item: ItemData) => {
+    // ingat! spread operator itu artinya mengurai, jadi kalau divisualisasikan akan seperti ini
+    // [{object}, '+ satu object' {object}]
+    setItems([...items, item])
+  }
+
   return (
     <div className="app">
 
       <Header />
 
-      <Form />
+      <Form onAdd={handleAddItem} />
 
-      <Stuff />
+      <Stuff items={items} />
 
       <Footer />
 
@@ -46,8 +54,9 @@ const Header = () => {
   )
 }
 
-const Form = () => {
+const Form = ({ onAdd }: { onAdd: (item: ItemData) => void }) => {
   const [name, setName] = useState("")
+  const [quantity, setQuantity] = useState(1)
 
   // buat rest parameter (array) dengan 10 index
   // pada map(), kita hanya butuh parameter i (index) saja
@@ -56,7 +65,17 @@ const Form = () => {
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    alert(name)
+
+    // kalau state name falsy, langsung keluar dari function handle
+    if (!name) return
+
+    const newItem: ItemData = { name: name, quantity: quantity, checked: false, id: Date.now() }
+    console.log(newItem);
+
+    onAdd(newItem)
+
+    setName("")
+    setQuantity(1)
   }
 
   return (
@@ -64,7 +83,8 @@ const Form = () => {
       <form onSubmit={handleSubmit}>
         <h3>What are U Shopping For?</h3>
         <div>
-          <select>
+          {/* state mengambil value dari event handler yang menargetkan value dari option */}
+          <select value={quantity} onChange={(e) => setQuantity(Number(e.target.value))}>
             {quantityNum}
           </select>
           <input type="text" placeholder="Item Name..." value={name} onChange={(e) => setName(e.target.value)} />
@@ -76,13 +96,13 @@ const Form = () => {
   )
 }
 
-const Stuff = () => {
+const Stuff = ({ items }: { items: ItemData[] }) => {
   return (
     <>
       <section className="list">
         <ul>
-          {stuffList.map((item) => (
-            <Item item={item} />
+          {items.map((item) => (
+            <Item item={item} key={item.id} />
           ))}
         </ul>
       </section>
