@@ -50,6 +50,10 @@ const TodoApp = () => {
     // setItems((items) => items.filter((item) => item.id !== id))
   }
 
+  const handleClear = () => {
+    setItems([])
+  }
+
   return (
     <div className="app">
 
@@ -57,7 +61,7 @@ const TodoApp = () => {
 
       <Form onAdd={handleAddItem} />
 
-      <Stuff items={items} onDelete={handleDelete} onChecked={handleChecked} />
+      <Stuff items={items} onDelete={handleDelete} onChecked={handleChecked} onClear={handleClear} />
 
       <Footer />
 
@@ -114,24 +118,44 @@ const Form = ({ onAdd }: { onAdd: (item: ItemData) => void }) => {
   )
 }
 
-const Stuff = ({ items, onDelete, onChecked }: { items: ItemData[]; onDelete: (id: number) => void; onChecked: (id: number) => void }) => {
+const Stuff = ({ items, onDelete, onChecked, onClear }: { items: ItemData[]; onDelete: (id: number) => void; onChecked: (id: number) => void; onClear: () => void }) => {
+  const [sortBy, setSortBy] = useState("")
+
+  let sortedItems: ItemData[] = items
+
+  switch (sortBy) {
+    case 'name':
+      sortedItems = items.slice().sort((a, b) => a.name.localeCompare(b.name))
+      break;
+    case 'checked':
+      // checked: boolean (true = 1 | false = 0)
+      // jika a = false (0) dan b = true (1)
+      // Rumus b - a -> 1 - 0 = 1 (> 0): a diletakkan SETELAH b (b naik ke atas)
+      // * parameter a dan b diambil dari object yang disimpan state items
+      sortedItems = items.slice().sort((a, b) => Number(b.checked) - Number(a.checked))
+      break
+    default:
+      sortedItems = items
+      break;
+  }
+
   return (
     <>
       <section className="list">
         <ul>
-          {items.map((item) => (
+          {sortedItems.map((item) => (
             <Item item={item} key={item.id} onDelete={onDelete} onChecked={onChecked} />
           ))}
         </ul>
       </section>
 
       <section className="actions">
-        <select>
+        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
           <option value="input">Sort by input order</option>
           <option value="name">Sort by item name</option>
           <option value="checked">Sort by checked</option>
         </select>
-        <button>Clear list</button>
+        <button onClick={onClear}>Clear list</button>
       </section>
     </>
   )
