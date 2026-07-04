@@ -10,6 +10,7 @@ interface ItemData {
 interface ItemProps {
   item: ItemData
   onDelete: (id: number) => void
+  onChecked: (id: number) => void
   // tambahkan lagi jika tambah props
 }
 
@@ -33,6 +34,12 @@ const TodoApp = () => {
     setItems([...items, item])
   }
 
+  const handleChecked = (id: number) => {
+    const itemChecked = items.map((item) => item.id === id ? { ...item, checked: !item.checked } : item)
+
+    setItems(itemChecked)
+  }
+
   const handleDelete = (id: number) => {
     // .filter() akan mengembalikan array baru berisi item yang id-nya TIDAK sama dengan id
     const deleteItem = items.filter((item) => item.id !== id)
@@ -50,7 +57,7 @@ const TodoApp = () => {
 
       <Form onAdd={handleAddItem} />
 
-      <Stuff items={items} onDelete={handleDelete} />
+      <Stuff items={items} onDelete={handleDelete} onChecked={handleChecked} />
 
       <Footer />
 
@@ -107,13 +114,13 @@ const Form = ({ onAdd }: { onAdd: (item: ItemData) => void }) => {
   )
 }
 
-const Stuff = ({ items, onDelete }: { items: ItemData[]; onDelete: (id: number) => void }) => {
+const Stuff = ({ items, onDelete, onChecked }: { items: ItemData[]; onDelete: (id: number) => void; onChecked: (id: number) => void }) => {
   return (
     <>
       <section className="list">
         <ul>
           {items.map((item) => (
-            <Item item={item} key={item.id} onDelete={onDelete} />
+            <Item item={item} key={item.id} onDelete={onDelete} onChecked={onChecked} />
           ))}
         </ul>
       </section>
@@ -131,10 +138,10 @@ const Stuff = ({ items, onDelete }: { items: ItemData[]; onDelete: (id: number) 
 }
 
 // berikan props tipe data dari interface 'ItemProps'
-const Item = ({ item, onDelete }: ItemProps) => {
+const Item = ({ item, onDelete, onChecked }: ItemProps) => {
   return (
     <li key={item.id}>
-      <input type="checkbox" />
+      <input onChange={() => onChecked(item.id)} checked={item.checked} type="checkbox" />
       <span style={item.checked ? { textDecoration: 'line-through' } : {}}><strong>{item.quantity}x</strong> {item.name}</span>
       <button onClick={() => onDelete(item.id)}>&times;</button>
     </li>
